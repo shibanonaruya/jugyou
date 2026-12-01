@@ -50,3 +50,8 @@ body {
     color: #f3c7ff;
     font-size: clamp(18px, 3vw, 28px);
 }
+
+.game-review a {
+    color: inherit;
+    overflow-wrap: anywhere;
+}
