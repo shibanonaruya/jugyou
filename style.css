@@ -8,7 +8,9 @@ body {
     display: grid;
     place-items: center;
     background:
-        radial-gradient(circle at 50% 30%, #413267 0, #1b1735 38%, #090b16 100%);
+        linear-gradient(rgba(9, 11, 22, 0.52), rgba(9, 11, 22, 0.52)),
+        url("images/shape-of-dreams-battle-cropped.png") center 35% / cover fixed no-repeat,
+        #090b16;
     color: #fff;
     font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
 }
