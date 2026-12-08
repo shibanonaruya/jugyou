@@ -8,9 +8,7 @@ body {
     display: grid;
     place-items: center;
     background:
-        linear-gradient(rgba(9, 11, 22, 0.52), rgba(9, 11, 22, 0.52)),
-        url("images/shape-of-dreams-battle-cropped.png") center 35% / cover fixed no-repeat,
-        #090b16;
+        radial-gradient(circle at 50% 30%, #413267 0, #1b1735 38%, #090b16 100%);
     color: #fff;
     font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
 }
@@ -205,6 +203,18 @@ body {
     border-radius: 16px;
     background: rgba(20, 15, 43, 0.72);
     line-height: 1.75;
+}
+
+.character-image {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 0 0 18px;
+    border: 1px solid rgba(230, 218, 255, 0.22);
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center 20%;
+    background: rgba(9, 11, 22, 0.8);
 }
 
 .character-heading {
