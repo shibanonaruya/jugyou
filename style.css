@@ -205,6 +205,18 @@ body {
     line-height: 1.75;
 }
 
+.character-image {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 0 0 18px;
+    border: 1px solid rgba(230, 218, 255, 0.22);
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center 20%;
+    background: rgba(9, 11, 22, 0.8);
+}
+
 .character-heading {
     display: flex;
     align-items: center;
