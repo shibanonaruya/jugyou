@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape of Dreams - 掲示板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="board-page">
+    <main class="board-guide">
+        <header class="guide-header">
+            <p class="guide-kicker">COMMUNITY BOARD</p>
+            <h1>掲示板</h1>
+            <p class="guide-lead">
+                ビルドやおすすめのキャラクター、協力プレイの募集などを書き込めます。
+            </p>
+        </header>
+
+        <section class="board-form" aria-labelledby="post-heading">
+            <h2 id="post-heading">書き込む</h2>
+            <form id="post-form">
+                <div class="board-field">
+                    <label for="post-name">名前（任意）</label>
+                    <input id="post-name" name="name" type="text" maxlength="30" placeholder="ななし">
+                </div>
+                <div class="board-field">
+                    <label for="post-message">本文</label>
+                    <textarea id="post-message" name="message" rows="5" maxlength="500" required placeholder="内容を書いてください"></textarea>
+                </div>
+                <p id="post-error" class="board-error" role="alert" aria-live="polite"></p>
+                <button class="board-submit" type="submit">投稿する</button>
+            </form>
+        </section>
+
+        <section class="board-posts" aria-labelledby="posts-heading">
+            <div class="board-posts-heading">
+                <h2 id="posts-heading">投稿一覧</h2>
+                <button id="clear-posts" class="board-clear" type="button">すべて削除</button>
+            </div>
+            <div id="post-list"></div>
+        </section>
+
+        <nav class="back-nav" aria-label="その他のページ">
+            <a href="index.html">&larr; トップへ戻る</a>
+        </nav>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "shape-of-dreams-board-posts";
+        const form = document.querySelector("#post-form");
+        const nameInput = document.querySelector("#post-name");
+        const messageInput = document.querySelector("#post-message");
+        const error = document.querySelector("#post-error");
+        const postList = document.querySelector("#post-list");
+        const clearButton = document.querySelector("#clear-posts");
+
+        function loadPosts() {
+            try {
+                const storedPosts = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return Array.isArray(storedPosts) ? storedPosts : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        }
+
+        function renderPosts() {
+            const posts = loadPosts();
+            postList.replaceChildren();
+
+            if (posts.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "board-empty";
+                empty.textContent = "まだ投稿はありません。";
+                postList.append(empty);
+                clearButton.hidden = true;
+                return;
+            }
+
+            clearButton.hidden = false;
+            posts.forEach(function (post) {
+                const article = document.createElement("article");
+                article.className = "board-post";
+
+                const heading = document.createElement("div");
+                heading.className = "board-post-heading";
+
+                const name = document.createElement("strong");
+                name.textContent = post.name || "ななし";
+
+                const time = document.createElement("time");
+                time.textContent = post.time;
+                time.dateTime = post.isoTime;
+
+                const message = document.createElement("p");
+                message.textContent = post.message;
+
+                heading.append(name, time);
+                article.append(heading, message);
+                postList.append(article);
+            });
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const message = messageInput.value.trim();
+            const name = nameInput.value.trim();
+
+            if (!message) {
+                error.textContent = "本文を入力してください。";
+                messageInput.focus();
+                return;
+            }
+
+            error.textContent = "";
+            const now = new Date();
+            const posts = loadPosts();
+            posts.unshift({
+                name: name || "ななし",
+                message: message,
+                time: now.toLocaleString("ja-JP"),
+                isoTime: now.toISOString()
+            });
+            savePosts(posts);
+            form.reset();
+            renderPosts();
+        });
+
+        clearButton.addEventListener("click", function () {
+            if (!window.confirm("掲示板の投稿をすべて削除しますか？")) {
+                return;
+            }
+            localStorage.removeItem(STORAGE_KEY);
+            renderPosts();
+        });
+
+        renderPosts();
+    </script>
+</body>
+</html>
